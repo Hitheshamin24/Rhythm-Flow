@@ -31,7 +31,7 @@ const DashboardLayout = ({ children }) => {
                 <h1 className="text-sm md:text-base font-semibold tracking-tight text-slate-900 dark:text-zinc-100 truncate max-w-[180px] sm:max-w-xs md:max-w-md">
                   {studioName}
                 </h1>
-                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium capitalize bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-500/20">
+                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-label-sm font-medium capitalize bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-500/20">
                   {role}
                 </span>
               </div>
