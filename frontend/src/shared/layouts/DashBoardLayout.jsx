@@ -1,14 +1,18 @@
 import Sidebar from "../components/Sidebar";
-import { Bell } from "lucide-react";
+import { Calendar, Moon, Sun } from "lucide-react";
+import { useTheme } from "../../context/ThemeContext";
 
 const DashboardLayout = ({ children }) => {
-  const studioName = localStorage.getItem("studioName") || "Sarah";
+  const studioName = localStorage.getItem("studioName") || "Studio";
+  const role = localStorage.getItem("role") || "owner";
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
 
   const fullDate = new Date().toLocaleDateString("en-US", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
+    weekday: "short",
+    month: "short",
     day: "numeric",
+    year: "numeric",
   });
 
   const shortDate = new Date().toLocaleDateString("en-US", {
@@ -17,36 +21,46 @@ const DashboardLayout = ({ children }) => {
   });
 
   return (
-    <div className="flex h-screen bg-[#FFF5F7] dark:bg-[#1b1017] text-slate-800 dark:text-[#f3dde7] overflow-hidden transition-colors duration-300">
+    <div className="flex h-screen bg-slate-50 dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 overflow-hidden">
       <Sidebar />
-      <div className="flex-1 flex flex-col h-full relative overflow-hidden transition-all duration-300">
-        <header className="shrink-0 z-20 w-full px-4 py-3 md:px-8 md:py-5 border-b border-pink-100 dark:border-white/10 bg-white/80 dark:bg-[#160b12]/80 backdrop-blur-md flex items-center justify-between shadow-sm transition-colors duration-300">
-          <div className="pl-12 md:pl-0 flex flex-col justify-center pr-2">
-            <h1 className="font-headline-sm tracking-tight text-slate-900 dark:text-[#f3dde7] truncate max-w-[200px] md:max-w-none">
-              Welcome <span className="text-rose-600 dark:text-[#ffb1c7]">{studioName}</span>
-            </h1>
-            <p className="text-xs md:text-sm text-slate-500 dark:text-[#e0bec6] mt-0.5 hidden sm:block">
-              Here&apos;s what&apos;s happening today.
-            </p>
-          </div>
-          <div className="flex items-center gap-3 md:gap-6">
-            <div className="flex flex-col items-end">
-              <p className="hidden md:block text-xs font-bold text-slate-400 dark:text-[#a88990] uppercase tracking-widest">
-                Today
-              </p>
-              <p className="text-xs md:text-sm font-semibold text-slate-700 dark:text-[#e0bec6] whitespace-nowrap">
-                <span className="md:hidden">{shortDate}</span>
-                <span className="hidden md:inline">{fullDate}</span>
+      <div className="flex-1 flex flex-col h-full relative overflow-hidden">
+        <header className="shrink-0 z-20 h-16 w-full px-4 md:px-8 border-b border-slate-200 dark:border-zinc-800 bg-white/85 dark:bg-[#0c0c0f]/85 backdrop-blur-md flex items-center justify-between">
+          <div className="pl-12 md:pl-0 flex items-center gap-3 min-w-0">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <h1 className="text-sm md:text-base font-semibold tracking-tight text-slate-900 dark:text-zinc-100 truncate max-w-[180px] sm:max-w-xs md:max-w-md">
+                  {studioName}
+                </h1>
+                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium capitalize bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-500/20">
+                  {role}
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-zinc-400 hidden sm:block">
+                Studio management workspace
               </p>
             </div>
-            <button className="relative p-2 rounded-full bg-slate-50 dark:bg-[#281c23] hover:bg-rose-50 dark:hover:bg-[#33262e] border border-slate-100 dark:border-white/10 transition-colors group">
-              <Bell size={18} className="text-slate-600 dark:text-[#e0bec6] group-hover:text-rose-500 dark:group-hover:text-[#ffb1c7] md:w-5 md:h-5" />
-              <span className="absolute top-1.5 right-2 h-1.5 w-1.5 md:top-2 md:h-2 md:w-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-[#160b12]"></span>
+          </div>
+
+          <div className="flex items-center gap-2.5 md:gap-3">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 text-xs font-medium text-slate-600 dark:text-zinc-300">
+              <Calendar size={14} className="text-indigo-600 dark:text-indigo-400 shrink-0" />
+              <span className="md:hidden">{shortDate}</span>
+              <span className="hidden md:inline whitespace-nowrap">{fullDate}</span>
+            </div>
+
+            <button
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              className="p-2 rounded-lg bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200/80 dark:hover:bg-zinc-800 border border-slate-200/80 dark:border-zinc-800 text-slate-600 dark:text-zinc-300 transition-colors"
+            >
+              {isDark ? <Sun size={16} /> : <Moon size={16} />}
             </button>
           </div>
         </header>
-        <main className="flex-1 overflow-y-auto p-4 md:p-8 bg-[#FFF5F7] dark:bg-[#1b1017] transition-colors duration-300">
-          <div className="max-w-7xl mx-auto space-y-6">
+
+        <main className="flex-1 overflow-y-auto p-4 md:p-8 bg-slate-50 dark:bg-[#09090b]">
+          <div className="max-w-7xl mx-auto">
             {children}
           </div>
         </main>
